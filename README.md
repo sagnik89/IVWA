@@ -62,21 +62,7 @@ Run the interactive launcher from the repository root:
 python3 launch.py
 ```
 
-It lets you start every lab at once or pick a single one. The launcher starts each lab, supplies runtime demo flags where needed, waits for services to come up, prints every URL, and stops everything it started when you press `Ctrl+C`. Every lab gets its own localhost port so they can all run together:
-
-| Lab | URL |
-|---|---|
-| Role Model | `http://localhost:10001` |
-| Coupon Rush | `http://localhost:10002` |
-| Escape the Intranet | `http://localhost:10003` |
-| Case Closed | `http://localhost:10004` |
-| Memo Maker | `http://localhost:10005` |
-| Second Thoughts | `http://localhost:10006` |
-| Trust Me Pls | `http://localhost:10007` |
-| The Invitation | `http://localhost:8000` |
-| Cookie Tampering | `http://localhost:3001` |
-| HTTP Headers | `http://localhost:3002` |
-| JWT IDOR | `http://localhost:3003` |
+It lets you start every lab at once or pick a single one. The launcher starts each lab, supplies runtime demo flags where needed, waits for services to come up, prints every URL, and stops everything it started when you press `Ctrl+C`. Every lab gets its own localhost port so they can all run together.
 
 Requirements: Python 3. Labs packaged with Docker need Docker installed. `python3 launch.py --list` shows the lab slugs and ports; `python3 launch.py --all` starts everything without the menu, and `python3 launch.py --lab jwt-idor` launches a single lab.
 
