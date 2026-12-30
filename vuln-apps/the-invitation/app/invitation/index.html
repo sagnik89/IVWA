@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invitation — The Invitation</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    .invite {
+      max-width: 640px;
+      margin: 0 auto;
+      border: 1px solid rgba(244, 238, 230, 0.18);
+      border-radius: 18px;
+      background: linear-gradient(170deg, rgba(255, 255, 255, 0.05), transparent 60%), #16161d;
+      padding: clamp(1.8rem, 5vw, 3rem);
+      position: relative;
+      overflow: hidden;
+    }
+    .invite::before {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      right: -110px;
+      top: -110px;
+      background: radial-gradient(circle, rgba(237, 27, 118, 0.35), transparent 65%);
+    }
+    .invite__seal {
+      display: flex;
+      gap: 10px;
+      color: var(--pink);
+      margin-bottom: 1.4rem;
+    }
+    .invite__seal .shape--circle { width: 20px; height: 20px; }
+    .invite__seal .shape--square { width: 20px; height: 20px; }
+    .invite__seal .shape--triangle {
+      width: 0; height: 0;
+      border-left-width: 12px; border-right-width: 12px; border-bottom-width: 20px;
+    }
+    .invite__meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem 1rem;
+      margin-top: 2rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid rgba(244, 238, 230, 0.14);
+      font-size: 0.8rem;
+      color: rgba(244, 238, 230, 0.55);
+    }
+    .invite__meta strong { color: var(--paper); font-weight: 600; }
+  </style>
+</head>
+<body data-invite="SG4{0n_th3_}">
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="../index.html">
+        <span class="brand__marks" aria-hidden="true">
+          <span class="shape shape--circle"></span>
+          <span class="shape shape--triangle"></span>
+          <span class="shape shape--square"></span>
+        </span>
+        The Invitation
+      </a>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="wrap">
+      <div class="invite">
+        <div class="invite__seal" aria-hidden="true">
+          <span class="shape shape--circle"></span>
+          <span class="shape shape--triangle"></span>
+          <span class="shape shape--square"></span>
+        </div>
+        <span class="eyebrow">Private delivery</span>
+        <h1 style="font-size:clamp(1.9rem,4vw,2.8rem)">You have been chosen.</h1>
+        <p class="lead">
+          This card is not an advertisement. It is a personal invitation to join the
+          programme. Keep it with you. Do not photograph it. Do not show it to anyone
+          who has not received one of their own.
+        </p>
+        <p>
+          On the day, a vehicle will collect you. Bring nothing. Tell no one. The
+          shapes will confirm that you are expected.
+        </p>
+        <div class="invite__meta">
+          <span>Reference:<br><strong>INV-00456</strong></span>
+          <span>Window:<br><strong>22:00 – 04:00</strong></span>
+          <span>Venue:<br><strong>Disclosed on collection</strong></span>
+          <span>Code:<br><strong>Circle · Triangle · Square</strong></span>
+        </div>
+      </div>
+
+      <p style="text-align:center;margin-top:1.6rem;font-size:0.8rem;color:rgba(244,238,230,0.4)">
+        <a href="../index.html">Return to the lobby</a>
+      </p>
+    </div>
+  </main>
+
+  <!--
+    delivery batch: 456-2200
+    card issuer: recruitment-ops
+    verification: sealed
+    printed by: invitation-service / do not forward
+  -->
+</body>
+</html>

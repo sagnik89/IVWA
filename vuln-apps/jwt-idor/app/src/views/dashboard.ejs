@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="profile-card">
+
+            <h1>Dashboard</h1>
+
+            <% if (user) { %>
+             
+            
+            <div class="info">
+                <span class="label">ID</span>
+                <span><%= user.id %></span>
+            </div>
+
+            <div class="info">
+                <span class="label">Username</span>
+                <span><%= user.username %></span>
+            </div>
+
+            <div class="info">
+                <span class="label">Email</span>
+                <span><%= user.email %></span>
+            </div>
+<% if (flag) { %>
+            <div class="flag-box">
+                <span class="label">Flag</span>
+                <pre><%= flag %></pre>
+            </div>
+<% } %>
+<% } %>
+            <% if (error) { %>
+            <p class="error"><%= error %></p>
+        <% } %>
+
+            <div class="actions">
+                <a href="/auth/logout" class="btn logout">Logout</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

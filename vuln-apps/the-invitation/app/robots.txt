@@ -1,0 +1,10 @@
+# robots.txt — theinvitation.example
+# The programme is not advertised. Crawlers are asked to stay on the public field.
+
+User-agent: *
+Disallow: /invitation/
+Disallow: /admin/
+Disallow: /backup/
+Allow: /
+
+Sitemap: https://theinvitation.example/sitemap.xml

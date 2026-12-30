@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acme Console</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1d2733;
+      --muted: #6b7787;
+      --line: #d4dbe4;
+      --paper: #ffffff;
+      --bg: #eef1f5;
+      --accent: #4a5b8c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    header {
+      background: var(--accent);
+      color: #fff;
+      padding: 18px 28px;
+      border-bottom: 3px solid #37456b;
+    }
+    header h1 { margin: 0; font-size: 20px; letter-spacing: .2px; }
+    header p { margin: 4px 0 0; opacity: .85; font-size: 12px; }
+    .topbar {
+      max-width: 1000px;
+      margin: 18px auto 0;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .topbar a { color: var(--accent); }
+    main {
+      max-width: 1000px;
+      margin: 12px auto 24px;
+      padding: 0 20px;
+      display: grid;
+      gap: 20px;
+      grid-template-columns: minmax(260px, 1fr) minmax(0, 2fr);
+    }
+    main.single { grid-template-columns: minmax(320px, 500px); }
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 18px;
+      box-shadow: 0 1px 2px rgba(20, 30, 45, .06);
+    }
+    .panel h2 { margin: 0 0 14px; font-size: 15px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      font: inherit;
+      margin-bottom: 12px;
+    }
+    button {
+      padding: 8px 16px;
+      border: 0;
+      border-radius: 4px;
+      background: var(--accent);
+      color: #fff;
+      font: inherit;
+      cursor: pointer;
+    }
+    button:hover { background: #3b4a76; }
+    .demo {
+      margin-top: 16px;
+      padding: 10px;
+      background: #f5f6fa;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .demo code { color: var(--ink); }
+    .error { color: #a33; font-size: 13px; margin-bottom: 12px; }
+    ul.items { list-style: none; margin: 0; padding: 0; }
+    ul.items li { border-top: 1px solid var(--line); }
+    ul.items li:first-child { border-top: 0; }
+    ul.items a {
+      display: block;
+      padding: 8px 4px;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    ul.items a:hover { text-decoration: underline; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 10px;
+      background: #e8ecf5;
+      color: var(--accent);
+      font-size: 12px;
+    }
+    table.stats { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    table.stats th, table.stats td {
+      text-align: left;
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--line);
+    }
+    table.stats th { color: var(--muted); font-size: 12px; font-weight: 600; }
+    table.stats td:last-child { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    pre {
+      margin: 0;
+      padding: 14px;
+      background: #f7f9fb;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .muted { color: var(--muted); }
+    footer {
+      max-width: 1000px;
+      margin: 0 auto 30px;
+      padding: 0 20px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    @media (max-width: 760px) {
+      main, main.single { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Acme Console</h1>
+    <p>New internal portal &middot; staff access</p>
+  </header>
+
+  {% if page == 'login' %}
+  <main class="single">
+    <section class="panel">
+      <h2>Sign in</h2>
+      {% if error %}<p class="error">{{ error }}</p>{% endif %}
+      <form method="post" action="/login">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" autocomplete="off">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="off">
+        <button type="submit">Sign in</button>
+      </form>
+      <div class="demo">
+        Staff accounts: <code>alice</code> / <code>alice</code>,
+        <code>bob</code> / <code>bob</code>
+      </div>
+    </section>
+  </main>
+
+  {% else %}
+  <div class="topbar">
+    <span>{{ username }} &middot; <span class="badge">{{ role }}</span></span>
+    <a href="/logout">Sign out</a>
+  </div>
+
+  <main>
+    <section class="panel">
+      <h2>Console</h2>
+      <ul class="items">
+        <li><a href="/console">Overview</a></li>
+      </ul>
+
+      <h2 style="margin-top:24px">Stats</h2>
+      <ul class="items">
+        {% for key, entry in stats.items() %}
+          <li><a href="/stats/{{ key }}">{{ entry.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="panel">
+      {% if page == 'console' %}
+        <h2>Welcome, {{ username }}</h2>
+        <p class="muted">You are signed in with the <strong>{{ role }}</strong> role.</p>
+        <p class="muted">Overview is available from the menu.</p>
+
+      {% elif page == 'denied' %}
+        <h2>Access denied</h2>
+        <p class="muted">Your current role ({{ role }}) cannot open the admin area.</p>
+
+      {% elif page == 'admin' %}
+        <h2>Admin area</h2>
+        <p class="muted">Restricted content for administrators.</p>
+        <pre>{{ flag }}</pre>
+
+      {% elif page == 'stats' %}
+        <h2>Statistics</h2>
+        <p class="muted">Static snapshots of console activity.</p>
+        <ul class="items">
+          {% for key, entry in stats.items() %}
+            <li><a href="/stats/{{ key }}">{{ entry.title }}</a></li>
+          {% endfor %}
+        </ul>
+
+      {% elif page == 'stats_detail' %}
+        {% if stat %}
+          <h2>{{ stat.title }}</h2>
+          <p class="muted">{{ stat.description }}</p>
+          <table class="stats">
+            <thead>
+              <tr><th>Metric</th><th>Value</th></tr>
+            </thead>
+            <tbody>
+              {% for label, value in stat.rows %}
+                <tr><td>{{ label }}</td><td>{{ value }}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% else %}
+          <h2>Stat not found</h2>
+          <p class="muted">No snapshot exists for &ldquo;{{ stat_name }}&rdquo;.</p>
+        {% endif %}
+      {% endif %}
+    </section>
+  </main>
+  {% endif %}
+
+  <footer>Acme Console &middot; newly deployed</footer>
+</body>
+</html>

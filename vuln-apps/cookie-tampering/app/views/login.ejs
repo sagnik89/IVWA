@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Login</title>
+	<style>
+		:root {
+			color-scheme: light;
+			font-family: Arial, Helvetica, sans-serif;
+			background: #f4f7fb;
+			color: #1f2937;
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			margin: 0;
+			min-height: 100vh;
+			display: grid;
+			place-items: center;
+			background: linear-gradient(180deg, #eef3ff 0%, #f7f9fc 100%);
+		}
+
+		.card {
+			width: min(100%, 380px);
+			margin: 24px;
+			padding: 28px;
+			border-radius: 16px;
+			background: #ffffff;
+			box-shadow: 0 18px 50px rgba(15, 23, 42, 0.12);
+			border: 1px solid #e5e7eb;
+		}
+
+		h1 {
+			margin: 0 0 8px;
+			font-size: 1.6rem;
+		}
+
+		p {
+			margin: 0 0 16px;
+			line-height: 1.5;
+		}
+
+		form {
+			display: grid;
+			gap: 14px;
+		}
+
+		label {
+			display: block;
+			margin-bottom: 6px;
+			font-size: 0.95rem;
+			font-weight: 600;
+		}
+
+		input {
+			width: 100%;
+			padding: 12px 14px;
+			border: 1px solid #cbd5e1;
+			border-radius: 10px;
+			font: inherit;
+			outline: none;
+			transition: border-color 0.15s ease, box-shadow 0.15s ease;
+		}
+
+		input:focus {
+			border-color: #2563eb;
+			box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+		}
+
+		button {
+			margin-top: 4px;
+			padding: 12px 16px;
+			border: 0;
+			border-radius: 10px;
+			background: #2563eb;
+			color: #ffffff;
+			font: inherit;
+			font-weight: 700;
+			cursor: pointer;
+		}
+
+		button:hover {
+			background: #1d4ed8;
+		}
+
+		.hint {
+			margin-top: 16px;
+			font-size: 0.95rem;
+			color: #4b5563;
+		}
+
+		.error {
+			margin: 0 0 14px;
+			color: #b91c1c;
+			font-weight: 600;
+		}
+	</style>
+</head>
+<body>
+	<div class="card">
+		<h1>Login</h1>
+		<p>Enter your credentials to continue.</p>
+
+		<% if (error) { %>
+			<p class="error"><%= error %></p>
+		<% } %>
+
+		<form method="POST" action="/login">
+			<div>
+				<label for="username">Username</label>
+				<input id="username" name="username" autocomplete="username" />
+			</div>
+			<div>
+				<label for="password">Password</label>
+				<input id="password" name="password" type="password" autocomplete="current-password" />
+			</div>
+			<button type="submit">Login</button>
+		</form>
+
+		<!-- <p class="hint"> Hint: guest : guest </p> -->
+	</div>
+</body>
+</html>

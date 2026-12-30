@@ -1,0 +1,10 @@
+name: Memo Maker
+description: >
+  Acme's internal comms team finally replaced the shared memo document. The
+  new Memo Maker lets staff write a memo once and fill in names and
+  departments automatically. It even previews formatting server-side before
+  sending. A basic content policy blocks one very obvious word. What could go
+  wrong?
+hints:
+  - The preview is not just formatting text; it is a template.
+  - The obvious path is filtered, but the shell still understands wildcards.

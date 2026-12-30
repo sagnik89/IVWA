@@ -1,0 +1,6 @@
+name: Role Model
+description: >
+  Acme has just rolled out a new console. It is small, fast, and remembers
+  who you are with a short cookie. Staff have already started using it.
+hints:
+  - The session cookie is only encoded, not signed. Decode it and look at what the server trusts.

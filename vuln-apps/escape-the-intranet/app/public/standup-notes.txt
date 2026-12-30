@@ -1,0 +1,6 @@
+Weekly standup notes
+
+- The document viewer is still the old build. Nobody wants to touch it.
+- Shared folder permissions are unchanged.
+- No new shared documents were added this week.
+- The archive project remains postponed.

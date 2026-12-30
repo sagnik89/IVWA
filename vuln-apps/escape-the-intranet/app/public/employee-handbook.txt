@@ -1,0 +1,12 @@
+EMPLOYEE HANDBOOK (excerpt)
+
+Section 4: Documents
+Shared documents are stored in the shared folder and may be read by
+anyone on the intranet.
+
+Section 4.1: Confidential documents
+Confidential documents are not stored in the shared folder. Access is
+handled outside of this portal.
+
+Section 4.2: Legacy systems
+If a system still works, it stays.

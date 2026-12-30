@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Players — The Invitation</title>
+  <meta name="description" content="The public roster of players registered for the programme.">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html">
+        <span class="brand__marks" aria-hidden="true">
+          <span class="shape shape--circle"></span>
+          <span class="shape shape--triangle"></span>
+          <span class="shape shape--square"></span>
+        </span>
+        The Invitation
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="games.html">The Games</a></li>
+        <li><a href="players.html" aria-current="page">Players</a></li>
+        <li><a href="apply.html">Apply</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section--tight">
+      <div class="wrap">
+        <span class="eyebrow">Public roster</span>
+        <h1>456 players. <span style="color:var(--pink)">One name left.</span></h1>
+        <p class="lead">
+          The roster below is published for transparency. Numbers are assigned in
+          order of arrival and are never reassigned. Status reflects the last official
+          update from the field.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="wrap">
+        <div class="table-wrap">
+          <table class="players">
+            <thead>
+              <tr>
+                <th scope="col">No.</th>
+                <th scope="col">Alias</th>
+                <th scope="col">Speciality</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>001</td>
+                <td>The Elder</td>
+                <td>Endurance</td>
+                <td><span class="status status--out">Eliminated</span></td>
+              </tr>
+              <tr>
+                <td>067</td>
+                <td>The Defector</td>
+                <td>Escape routes</td>
+                <td><span class="status status--out">Eliminated</span></td>
+              </tr>
+              <tr>
+                <td>101</td>
+                <td>The Bully</td>
+                <td>Intimidation</td>
+                <td><span class="status status--out">Eliminated</span></td>
+              </tr>
+              <tr>
+                <td>199</td>
+                <td>The Ringer</td>
+                <td>Precision</td>
+                <td><span class="status status--out">Eliminated</span></td>
+              </tr>
+              <tr>
+                <td>218</td>
+                <td>The Strategist</td>
+                <td>Planning</td>
+                <td><span class="status status--out">Eliminated</span></td>
+              </tr>
+              <tr>
+                <td>456</td>
+                <td>The Player</td>
+                <td>Unknown</td>
+                <td><span class="status status--winner">Active</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="notice" style="margin-top:2rem">
+          <strong>Privacy notice:</strong> real names are withheld. Aliases are chosen
+          by the players themselves and do not reflect official records.
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="wrap split">
+        <div>
+          <span class="eyebrow">Roster integrity</span>
+          <h2>Records are archived, not erased.</h2>
+          <p>
+            Each player number is backed by a registry entry. Entries for eliminated
+            players remain queryable for the season archive. Living players are
+            protected by the organisation.
+          </p>
+        </div>
+        <div class="panel">
+          <h3>Season summary</h3>
+          <ul class="checklist">
+            <li><span class="shape shape--circle" aria-hidden="true"></span> Registered: 456</li>
+            <li><span class="shape shape--triangle" aria-hidden="true"></span> Eliminated: 455</li>
+            <li><span class="shape shape--square" aria-hidden="true"></span> Active: 1</li>
+            <li><span class="shape shape--circle" aria-hidden="true"></span> Winner: player 456</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div>
+          <a class="brand" href="index.html">
+            <span class="brand__marks" aria-hidden="true">
+              <span class="shape shape--circle"></span>
+              <span class="shape shape--triangle"></span>
+              <span class="shape shape--square"></span>
+            </span>
+            The Invitation
+          </a>
+          <p style="margin-top:0.9rem;max-width:34ch">
+            A private recruitment programme. Entry is by invitation only and is not
+            transferable.
+          </p>
+        </div>
+        <div>
+          <h4>Programme</h4>
+          <ul>
+            <li><a href="games.html">The Games</a></li>
+            <li><a href="players.html">Players</a></li>
+            <li><a href="apply.html">Apply</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Information</h4>
+          <ul>
+            <li><a href="apply.html#terms">Terms of participation</a></li>
+            <li><a href="404.html">Report an issue</a></li>
+            <li><a href="index.html#top">Back to top</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>&copy; 2026 The Invitation. All players are equal.</span>
+        <span>
+          <span class="shape shape--circle" aria-hidden="true"></span>
+          <span class="shape shape--triangle" aria-hidden="true"></span>
+          <span class="shape shape--square" aria-hidden="true"></span>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/player.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Archive lookup preview for the eliminated-player records.
+    if (window.PlayerRegistry) {
+      console.info("registry[218]:", window.PlayerRegistry.lookup(218));
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+name: Second Thoughts
+description: >
+  Acme rebuilt its staff directory after the last security review.
+  Registration and sign-in are handled properly now, and the old search
+  page is gone. The profile service, however, still carries a little too
+  much history. Can you persuade it to update an account you do not own?
+  Your browser gets a private copy of the directory, so feel free to
+  experiment.
+hints:
+  - Your registration details are stored safely. The trouble starts when they are read back later.
+  - The administrator account is named admin. Spend some time in Account settings and look for the profile service's update routine.

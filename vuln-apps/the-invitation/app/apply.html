@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apply — The Invitation</title>
+  <meta name="description" content="Apply to join the programme. Player numbers are assigned at the door.">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html">
+        <span class="brand__marks" aria-hidden="true">
+          <span class="shape shape--circle"></span>
+          <span class="shape shape--triangle"></span>
+          <span class="shape shape--square"></span>
+        </span>
+        The Invitation
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="games.html">The Games</a></li>
+        <li><a href="players.html">Players</a></li>
+        <li><a href="apply.html" aria-current="page">Apply</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section--tight">
+      <div class="wrap">
+        <span class="eyebrow">Recruitment</span>
+        <h1>Take the <span style="color:var(--pink)">card</span>.</h1>
+        <p class="lead">
+          Complete the form below to register your interest. If your application is
+          selected, a card will be delivered by hand. Do not discuss the invitation
+          with anyone.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="wrap split" style="align-items:start">
+        <div class="panel">
+          <h3>Application</h3>
+          <form class="form" id="apply-form" novalidate>
+            <div class="form__row">
+              <div class="field">
+                <label for="name">Full name</label>
+                <input id="name" name="name" type="text" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="age">Age</label>
+                <input id="age" name="age" type="number" min="18" max="99" required>
+              </div>
+            </div>
+            <div class="form__row">
+              <div class="field">
+                <label for="email">Contact</label>
+                <input id="email" name="email" type="email" autocomplete="email" required>
+              </div>
+              <div class="field">
+                <label for="debt">Declared debt (₩)</label>
+                <input id="debt" name="debt" type="number" min="0" step="1000" placeholder="0">
+              </div>
+            </div>
+            <div class="field">
+              <label for="skill">What do you bring to the field?</label>
+              <textarea id="skill" name="skill" placeholder="Keep it short. The organisation reads everything."></textarea>
+            </div>
+            <label class="consent" for="consent">
+              <input id="consent" name="consent" type="checkbox" required>
+              <span>I have read the <a href="#terms">terms of participation</a> and I
+              accept that my participation is voluntary and final.</span>
+            </label>
+            <button class="btn btn--primary" type="submit">Submit application</button>
+            <p class="form__msg" id="apply-msg" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <div id="terms">
+          <span class="eyebrow">Terms of participation</span>
+          <h2>What you are agreeing to.</h2>
+          <p>
+            By submitting an application you confirm that you are at least eighteen
+            years of age and that you understand the nature of the programme. Player
+            numbers are assigned at the door and are final.
+          </p>
+          <ul class="checklist">
+            <li><span class="shape shape--circle" aria-hidden="true"></span> Participation is voluntary and may not be withdrawn once a game has begun.</li>
+            <li><span class="shape shape--triangle" aria-hidden="true"></span> The organisation may change the order or rules of games without notice.</li>
+            <li><span class="shape shape--square" aria-hidden="true"></span> Eliminated players forfeit all claims to the prize pool.</li>
+            <li><span class="shape shape--circle" aria-hidden="true"></span> The winner receives the full prize pool, subject to applicable fees.</li>
+          </ul>
+          <div class="notice" style="margin-top:1.5rem">
+            <strong>This is a fictional recruitment site.</strong> Submissions are not
+            sent anywhere and no data is stored. If you are reading this, you are
+            already looking too closely.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div>
+          <a class="brand" href="index.html">
+            <span class="brand__marks" aria-hidden="true">
+              <span class="shape shape--circle"></span>
+              <span class="shape shape--triangle"></span>
+              <span class="shape shape--square"></span>
+            </span>
+            The Invitation
+          </a>
+          <p style="margin-top:0.9rem;max-width:34ch">
+            A private recruitment programme. Entry is by invitation only and is not
+            transferable.
+          </p>
+        </div>
+        <div>
+          <h4>Programme</h4>
+          <ul>
+            <li><a href="games.html">The Games</a></li>
+            <li><a href="players.html">Players</a></li>
+            <li><a href="apply.html">Apply</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Information</h4>
+          <ul>
+            <li><a href="apply.html#terms">Terms of participation</a></li>
+            <li><a href="404.html">Report an issue</a></li>
+            <li><a href="index.html#top">Back to top</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>&copy; 2026 The Invitation. All players are equal.</span>
+        <span>
+          <span class="shape shape--circle" aria-hidden="true"></span>
+          <span class="shape shape--triangle" aria-hidden="true"></span>
+          <span class="shape shape--square" aria-hidden="true"></span>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

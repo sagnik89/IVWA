@@ -1,0 +1,8 @@
+name: Case Closed
+description: >
+  Acme's helpdesk portal has been running longer than anyone can remember.
+  It still asks staff to sign in, and it still lets them pull up old cases.
+  Nobody has looked at it close enough to find any bugs. Care to do the honors?
+hints:
+  - You do not need to sign in as the admin.
+  - The number in the URL matters more than the session does.

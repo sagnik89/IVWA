@@ -1,0 +1,6 @@
+Welcome to the Acme Support Desk.
+
+This portal has been in service for years. It is old, slow, and still the
+only way to raise or read a ticket.
+
+Please do not ask IT for a replacement. They have stopped answering.

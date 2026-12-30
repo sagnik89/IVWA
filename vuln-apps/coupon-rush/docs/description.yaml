@@ -1,0 +1,9 @@
+name: Coupon Rush
+description: >
+  Acme Perks has launched a new rewards portal. Every account gets a one-time
+  welcome coupon, but the best reward costs more credits than one coupon can
+  provide. The coupon service is slow, and the wallet is optimistic. Maybe
+  timing is everything.
+hints:
+  - The coupon check and the credit update are not one atomic step.
+  - Send several redemptions at the same time using the same session.

@@ -1,0 +1,8 @@
+name: The Invitation
+description: >
+  A recruitment microsite for a game nobody is supposed to talk about.
+  Six fragments are scattered across the files a browser receives. Find
+  them, put them in order, and earn your place in the programme.
+hints:
+  - Crawlers are told where not to look. Start with the rules for robots.
+  - The fragments are numbered SG1 through SG6. Some hide in comments, some in CSS, some in JavaScript, and one only appears for player 456.

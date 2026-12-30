@@ -1,0 +1,8 @@
+name: Cookie Tampering
+description: >
+  A small staff portal issues a browser cookie after login and trusts that
+  cookie on every later request. The demo account is guest / guest. What
+  exactly is the portal trusting?
+hints:
+  - The auth-token cookie is unsigned and looks like an encoded value.
+  - Decode it once, and you will see another encoding underneath.

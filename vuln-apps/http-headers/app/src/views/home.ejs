@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Health Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>API Health Dashboard</h1>
+        <p>Monitor the status of internal services</p>
+    </header>
+
+    <section class="summary">
+
+        <div class="card">
+            <h2>12</h2>
+            <span>Total APIs</span>
+        </div>
+
+        <div class="card success">
+            <h2>10</h2>
+            <span>Healthy</span>
+        </div>
+
+        <div class="card warning">
+            <h2>1</h2>
+            <span>Slow</span>
+        </div>
+
+        <div class="card danger">
+            <h2>1</h2>
+            <span>Offline</span>
+        </div>
+
+    </section>
+
+    <section class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Service</th>
+                    <th>Endpoint</th>
+                    <th>Status</th>
+                    <th>Response</th>
+                    <th>Last Checked</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Authentication</td>
+                    <td>/api/auth</td>
+                    <td><span class="badge healthy">Healthy</span></td>
+                    <td>82 ms</td>
+                    <td>5 sec ago</td>
+                </tr>
+
+                <tr>
+                    <td>User Service</td>
+                    <td>/api/users</td>
+                    <td><span class="badge healthy">Healthy</span></td>
+                    <td>91 ms</td>
+                    <td>7 sec ago</td>
+                </tr>
+
+                <tr>
+                    <td>Payments</td>
+                    <td>/api/payments</td>
+                    <td><span class="badge slow">Slow</span></td>
+                    <td>1.42 s</td>
+                    <td>9 sec ago</td>
+                </tr>
+
+                <tr>
+                    <td>Email</td>
+                    <td>/api/email</td>
+                    <td><span class="badge offline">Offline</span></td>
+                    <td>Timeout</td>
+                    <td>15 sec ago</td>
+                </tr>
+
+                <tr>
+                    <td>Orders</td>
+                    <td>/api/orders</td>
+                    <!-- HTTP Methods -->
+                    <td><span class="badge healthy">Healthy</span></td>
+                    <td>74 ms</td>
+                    <td>3 sec ago</td>
+                </tr>
+
+                <tr>
+                    <td>Inventory</td>
+                    <td>/api/inventory</td>
+                    <td><span class="badge healthy">Healthy</span></td>
+                    <td>98 ms</td>
+                    <td>6 sec ago</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acme Perks</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17281f;
+      --muted: #6b7a70;
+      --line: #d3dfd7;
+      --paper: #ffffff;
+      --bg: #edf3ef;
+      --accent: #2f7a52;
+      --accent-dark: #23613f;
+      --soft: #f2f8f4;
+      --good-bg: #e8f5ec;
+      --good-line: #c4e1cd;
+      --good-ink: #25623b;
+      --bad-bg: #fbeceb;
+      --bad-line: #eccac6;
+      --bad-ink: #8a2f27;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    header {
+      background: var(--accent);
+      color: #fff;
+      padding: 17px 28px;
+      border-bottom: 3px solid var(--accent-dark);
+    }
+    header h1 { margin: 0; font-size: 20px; letter-spacing: .2px; }
+    header p { margin: 4px 0 0; opacity: .85; font-size: 12px; }
+    main {
+      max-width: 1120px;
+      margin: 24px auto;
+      padding: 0 20px;
+      display: grid;
+      gap: 20px;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      align-items: start;
+    }
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 18px;
+      box-shadow: 0 1px 2px rgba(20, 45, 30, .06);
+    }
+    .panel h2 { margin: 0 0 14px; font-size: 15px; }
+    .full { grid-column: 1 / -1; }
+    .wallet-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: start;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+    .eyebrow {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .09em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .credits {
+      font-size: 38px;
+      font-weight: 750;
+      line-height: 1;
+      color: var(--accent-dark);
+      letter-spacing: -.02em;
+    }
+    .credit-unit { font-size: 12px; color: var(--muted); }
+    .tier {
+      font-size: 11px;
+      color: var(--accent-dark);
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px 9px;
+      white-space: nowrap;
+    }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    input[type="text"] {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      margin-bottom: 10px;
+    }
+    button {
+      padding: 8px 16px;
+      border: 0;
+      border-radius: 4px;
+      background: var(--accent);
+      color: #fff;
+      font: inherit;
+      cursor: pointer;
+    }
+    button:hover { background: var(--accent-dark); }
+    button.secondary {
+      background: transparent;
+      color: var(--accent-dark);
+      border: 1px solid var(--line);
+    }
+    button.secondary:hover { background: var(--soft); }
+    .coupon-inline { display: flex; gap: 8px; }
+    .coupon-inline input { margin-bottom: 0; }
+    .promo {
+      margin-top: 14px;
+      padding: 12px;
+      background: var(--soft);
+      border: 1px dashed #b9d3c2;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+    .promo strong { display: block; font-size: 13px; margin-bottom: 2px; }
+    .promo code {
+      font-size: 13px;
+      color: var(--accent-dark);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      padding: 1px 5px;
+    }
+    .muted { color: var(--muted); }
+    .error, .flash {
+      margin: 0 0 14px;
+      padding: 9px 11px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+    .error { background: var(--bad-bg); border: 1px solid var(--bad-line); color: var(--bad-ink); }
+    .flash { background: var(--good-bg); border: 1px solid var(--good-line); color: var(--good-ink); }
+    .rewards { display: grid; gap: 12px; }
+    .reward {
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 13px 14px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      background: #fff;
+    }
+    .reward.restricted {
+      border-color: #b9d3c2;
+      background: var(--soft);
+    }
+    .reward h3 { margin: 0 0 3px; font-size: 13px; }
+    .reward p { margin: 0; font-size: 12px; color: var(--muted); }
+    .reward-side { text-align: right; flex: 0 0 auto; }
+    .cost {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-bottom: 6px;
+      white-space: nowrap;
+    }
+    .tag {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--good-bg);
+      color: var(--good-ink);
+      border: 1px solid var(--good-line);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 8px 4px; text-align: left; border-top: 1px solid var(--line); }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+    tbody tr:first-child td { border-top: 0; }
+    .amount { font-weight: 700; white-space: nowrap; }
+    .amount.plus { color: var(--good-ink); }
+    .amount.minus { color: var(--bad-ink); }
+    .flag-panel {
+      border-color: var(--good-line);
+      background: var(--good-bg);
+    }
+    .flag-panel h2 { color: var(--good-ink); }
+    pre {
+      margin: 0;
+      padding: 14px;
+      background: #fff;
+      border: 1px solid var(--good-line);
+      border-radius: 4px;
+      white-space: pre-wrap;
+      word-break: break-all;
+      font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .reset-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    footer {
+      max-width: 1120px;
+      margin: 0 auto 30px;
+      padding: 0 20px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    @media (max-width: 800px) {
+      main { grid-template-columns: 1fr; }
+      .reset-row { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Acme Perks</h1>
+    <p>Internal rewards portal &middot; earn credits, unlock rewards</p>
+  </header>
+
+  <main>
+    {% with messages = get_flashed_messages() %}
+      {% for message in messages %}
+        <p class="flash full">{{ message }}</p>
+      {% endfor %}
+    {% endwith %}
+
+    <section class="panel">
+      <div class="wallet-top">
+        <div>
+          <span class="eyebrow">Available balance</span>
+          <div class="credits">{{ wallet.credits }}</div>
+          <span class="credit-unit">credits</span>
+        </div>
+        <span class="tier">Gold member</span>
+      </div>
+
+      <h2>Redeem a coupon</h2>
+      <form method="post" action="{{ url_for('redeem') }}">
+        <label for="code">Coupon code</label>
+        <div class="coupon-inline">
+          <input id="code" name="code" type="text" placeholder="Enter code" required>
+          <button type="submit">Apply</button>
+        </div>
+      </form>
+
+      <div class="promo">
+        <strong>Welcome promotion</strong>
+        <span>Use <code>{{ coupon_code }}</code> for {{ coupon_value }} credits.</span>
+        <span class="muted">One use per account. Verification is handled by our coupon partner and can take a moment.</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Rewards store</h2>
+      <div class="rewards">
+        {% for item in rewards %}
+          <article class="reward{% if item.restricted %} restricted{% endif %}">
+            <div>
+              <h3>{{ item.name }}</h3>
+              <p>{{ item.description }}</p>
+            </div>
+            <div class="reward-side">
+              <span class="cost">{{ item.cost }} credits</span>
+              {% if item.key == "report" and wallet.flag_bought %}
+                <span class="tag">Unlocked</span>
+              {% else %}
+                <form method="post" action="{{ url_for('buy') }}">
+                  <input type="hidden" name="item" value="{{ item.key }}">
+                  <button type="submit">Redeem</button>
+                </form>
+              {% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    {% if flag %}
+      <section class="panel full flag-panel">
+        <h2>Confidential security report</h2>
+        <p class="muted" style="margin-top:0">Restricted material unlocked with your rewards balance.</p>
+        <pre>{{ flag }}</pre>
+      </section>
+    {% endif %}
+
+    <section class="panel full">
+      <h2>Recent activity</h2>
+      <table>
+        <thead>
+          <tr><th>Description</th><th>Amount</th><th>When</th></tr>
+        </thead>
+        <tbody>
+          {% for row in transactions %}
+            <tr>
+              <td>{{ row.description }}</td>
+              <td class="amount {% if row.amount >= 0 %}plus{% else %}minus{% endif %}">
+                {% if row.amount >= 0 %}+{% endif %}{{ row.amount }}
+              </td>
+              <td class="muted">{{ row.created_at }}</td>
+            </tr>
+          {% else %}
+            <tr><td colspan="3" class="muted">No activity yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel full">
+      <div class="reset-row">
+        <div>
+          <h2 style="margin-bottom:4px">Rewards profile</h2>
+          <p class="muted" style="margin:0">Start over with an empty wallet and a fresh welcome coupon.</p>
+        </div>
+        <form method="post" action="{{ url_for('reset') }}">
+          <button class="secondary" type="submit">Reset rewards account</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>Acme Perks &middot; internal rewards program &middot; terms apply</footer>
+</body>
+</html>

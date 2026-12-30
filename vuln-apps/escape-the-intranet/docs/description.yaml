@@ -1,0 +1,7 @@
+name: Escape the Intranet
+description: >
+  Acme still runs an old document viewer on its intranet. It has been
+  around for years, nobody has replaced it, and staff use it every day.
+  Old tools tend to have old habits.
+hints:
+  - The viewer removes traversal sequences exactly once.

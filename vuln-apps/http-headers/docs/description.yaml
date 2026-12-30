@@ -1,0 +1,9 @@
+name: HTTP Headers
+description: >
+  An API health dashboard looks harmless, but the server has a few extra
+  behaviours that are not drawn in the UI. The answer is not always in the
+  page body. Watch the methods, watch the headers, and collect four parts.
+hints:
+  - A health dashboard hides more in its response headers than in its body.
+  - Read the HTML source, then try the HTTP methods mentioned there with the headers the server advertises.
+  - Each response carries one part. Collect them in order, FLAG_1 through FLAG_4.

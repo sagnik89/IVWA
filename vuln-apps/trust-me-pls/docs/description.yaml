@@ -1,0 +1,7 @@
+name: Trust Me Pls
+description: >
+  Acme has moved its staff sign-in to a token-based portal. The server
+  hands each user a signed token and believes whatever the token says.
+  Staff are told the token can be trusted.
+hints:
+  - The token uses HS256. If you can recover the signing key, you can mint any claims you like.

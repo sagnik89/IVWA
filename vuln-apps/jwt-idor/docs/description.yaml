@@ -1,0 +1,9 @@
+name: JWT IDOR
+description: >
+  A members-only dashboard protected by a signed badge. The dashboard route
+  makes sure the ID in the URL matches the ID inside your token. But who signed
+  your token, and how much do you trust the sample configuration?
+hints:
+  - Register an account and inspect its dashboard URL and the payload inside the auth-token cookie.
+  - The sample JWT_SECRET is not a placeholder you should keep.
+  - The seeded administrator is user ID 1. If you can sign a token with that id, the route's ownership check will agree with you.
